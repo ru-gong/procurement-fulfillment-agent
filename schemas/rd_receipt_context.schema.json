@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RdReceiptContextAnalysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decisions", "needs_clarification", "reason"],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "received_all",
+          "issue",
+          "source_message_id",
+          "quote",
+          "reason",
+          "certainty"
+        ],
+        "properties": {
+          "record_id": {"type": "string"},
+          "received_all": {"type": "boolean"},
+          "issue": {"type": "string", "enum": ["none", "reported", "unknown"]},
+          "source_message_id": {"type": "string"},
+          "quote": {"type": "string"},
+          "reason": {"type": "string"},
+          "certainty": {"type": "string", "enum": ["clear", "uncertain"]}
+        }
+      }
+    },
+    "needs_clarification": {"type": "boolean"},
+    "reason": {"type": "string"}
+  }
+}

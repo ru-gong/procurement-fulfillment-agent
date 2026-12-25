@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OwnerDialogueAnalysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reply",
+    "reason",
+    "needs_clarification",
+    "context_requests",
+    "actions",
+    "clarification_scope_ids",
+    "resolved_clarifications"
+  ],
+  "properties": {
+    "reply": {"type": "string"},
+    "reason": {"type": "string"},
+    "needs_clarification": {"type": "boolean"},
+    "context_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "scope_ids", "message_ids"],
+        "properties": {
+          "kind": {"type": "string", "enum": ["conversation_history", "scope_details"]},
+          "scope_ids": {"type": "array", "items": {"type": "string"}},
+          "message_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "kind",
+          "scope_ids",
+          "source_quote",
+          "check_at",
+          "topic",
+          "instruction",
+          "draft_tokens"
+        ],
+        "properties": {
+          "action_id": {"type": "string"},
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule_followup",
+              "revise_draft",
+              "defer_draft",
+              "save_rule",
+              "handoff_information",
+              "pause_followup",
+              "resume_followup"
+            ]
+          },
+          "scope_ids": {"type": "array", "items": {"type": "string"}},
+          "source_quote": {"type": "string"},
+          "check_at": {"type": "string"},
+          "topic": {"type": "string"},
+          "instruction": {"type": "string"},
+          "draft_tokens": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "clarification_scope_ids": {"type": "array", "items": {"type": "string"}},
+    "resolved_clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_message_id", "scope_ids", "source_quote"],
+        "properties": {
+          "source_message_id": {"type": "string"},
+          "scope_ids": {"type": "array", "items": {"type": "string"}},
+          "source_quote": {"type": "string"}
+        }
+      }
+    }
+  }
+}

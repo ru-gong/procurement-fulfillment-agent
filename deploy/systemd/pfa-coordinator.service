@@ -1,0 +1,22 @@
+[Unit]
+Description=Procurement Fulfillment Agent Coordinator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/procurement-fulfillment-agent
+Environment=PYTHONPATH=/opt/procurement-fulfillment-agent/src
+Environment=PFA_CONFIG_FILE=/var/lib/pfa/config.json
+Environment=PFA_RUNTIME_DIR=/var/lib/pfa/runtime
+ExecStart=/usr/bin/python3 -m pfa.cli status --config /var/lib/pfa/config.json
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=25
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pfa
+
+[Install]
+WantedBy=multi-user.target

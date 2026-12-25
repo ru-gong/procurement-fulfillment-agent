@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InternalHandoffAnalysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "facts",
+    "missing_items",
+    "followup_draft",
+    "needs_user_decision",
+    "decision_reason",
+    "attachment_pending",
+    "evidence_message_ids"
+  ],
+  "properties": {
+    "summary": {"type": "string"},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["topic", "value", "source_message_id", "quote", "certainty"],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": ["order", "quantity", "payment", "agreement", "target", "supplier_contact", "progress", "risk"]
+          },
+          "value": {"type": "string"},
+          "source_message_id": {"type": "string"},
+          "quote": {"type": "string"},
+          "certainty": {"type": "string", "enum": ["internal_report_unverified"]}
+        }
+      }
+    },
+    "missing_items": {"type": "array", "items": {"type": "string"}},
+    "followup_draft": {"type": "string"},
+    "needs_user_decision": {"type": "boolean"},
+    "decision_reason": {"type": "string"},
+    "attachment_pending": {"type": "boolean"},
+    "evidence_message_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

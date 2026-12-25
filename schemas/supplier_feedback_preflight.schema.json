@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierFeedbackPreflight",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "selected_candidate_id",
+    "needs_latest",
+    "reply",
+    "edit_instructions",
+    "rule_requests",
+    "evidence_message_ids"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["revise", "question", "acknowledgement", "clarify", "confirm_proposal", "investigate"]
+    },
+    "selected_candidate_id": {"type": "string"},
+    "needs_latest": {"type": "boolean"},
+    "reply": {"type": "string"},
+    "edit_instructions": {"type": "string"},
+    "rule_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_message_id", "quote"],
+        "properties": {
+          "source_message_id": {"type": "string"},
+          "quote": {"type": "string"}
+        }
+      }
+    },
+    "evidence_message_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

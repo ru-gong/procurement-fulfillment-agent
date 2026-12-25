@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierInitialReview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "text", "reason", "user_summary", "next_check_at"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["draft", "wait", "blocked"]},
+    "text": {"type": "string"},
+    "reason": {"type": "string"},
+    "user_summary": {"type": "string"},
+    "next_check_at": {"type": "string"}
+  }
+}

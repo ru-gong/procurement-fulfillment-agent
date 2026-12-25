@@ -1,0 +1,23 @@
+[Unit]
+Description=Procurement Fulfillment Agent External IM Connector (WS Listener)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/procurement-fulfillment-agent
+Environment=PYTHONPATH=/opt/procurement-fulfillment-agent/src
+Environment=PFA_RUNTIME_DIR=/var/lib/pfa/runtime/groups/example-group
+Environment=PFA_TARGET_GROUP=REPLACE_WITH_EXACT_WHITELISTED_GROUP_NAME
+Environment=PFA_IM_WS_URL=ws://127.0.0.1:8765/ws
+Environment=PFA_IM_API_KEY_FILE=/var/lib/pfa/secrets/im_gateway.key
+Environment=PFA_READ_SLOT_DIR=/var/lib/pfa/runtime/read_slot
+ExecStart=/usr/bin/node /opt/procurement-fulfillment-agent/src/pfa/connector/js/service.mjs
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=25
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

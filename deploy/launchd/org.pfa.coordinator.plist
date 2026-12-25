@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.pfa.coordinator</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>-m</string>
+    <string>pfa.cli</string>
+    <string>status</string>
+    <string>--config</string>
+    <string>REPLACE_WITH_ABSOLUTE_CONFIG_PATH</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONPATH</key>
+    <string>REPLACE_WITH_REPO_ROOT/src</string>
+    <key>PFA_RUNTIME_DIR</key>
+    <string>REPLACE_WITH_PRIVATE_RUNTIME_DIR</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <false/>
+  <key>ExitTimeOut</key>
+  <integer>25</integer>
+  <key>Umask</key>
+  <integer>63</integer>
+</dict>
+</plist>

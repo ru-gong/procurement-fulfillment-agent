@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procurement-fulfillment-agent"
+version = "0.1.0"
+description = "Human-in-the-loop, fail-closed procurement fulfillment & supplier delivery tracking orchestration engine (zero third-party runtime dependencies)."
+readme = "README.en.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["procurement", "supply-chain", "fulfillment", "human-in-the-loop", "ai-agent", "workflow", "sqlite"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+pfa = "pfa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

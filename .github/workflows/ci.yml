@@ -1,0 +1,39 @@
+name: CI & Desensitization Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python offline unit tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run Node.js ESM connector tests
+        run: node --test tests/js/*.test.mjs
+
+      - name: Run 6-stage mock E2E demo
+        run: PYTHONPATH=src python3 examples/mock_e2e_demo.py
+
+      - name: Validate example config via CLI
+        run: PFA_RUNTIME_DIR=/tmp/pfa-ci-runtime PYTHONPATH=src python3 -m pfa.cli check-config --config config/config.example.json
+
+      - name: Run automated desensitization audit
+        run: python3 scripts/desensitize_audit.py

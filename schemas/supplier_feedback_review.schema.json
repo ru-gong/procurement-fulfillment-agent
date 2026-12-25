@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierFeedbackFactualReview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approved", "final_text", "reason", "user_reply"],
+  "properties": {
+    "approved": {"type": "boolean"},
+    "final_text": {"type": "string"},
+    "reason": {"type": "string"},
+    "user_reply": {"type": "string"}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierGroupMessageAnalysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "business_changed",
+    "risk_level",
+    "risk_reason",
+    "pending_questions",
+    "evidence_message_ids",
+    "followup_draft",
+    "requires_user_decision",
+    "supplier_ship_date",
+    "supplier_arrival_date",
+    "plan_certainty",
+    "plan_evidence_ids"
+  ],
+  "properties": {
+    "summary": {"type": "string"},
+    "business_changed": {"type": "boolean"},
+    "risk_level": {
+      "type": "string",
+      "enum": ["none", "potential", "delivery_risk", "delayed", "unknown"]
+    },
+    "risk_reason": {"type": "string"},
+    "pending_questions": {"type": "array", "items": {"type": "string"}},
+    "evidence_message_ids": {"type": "array", "items": {"type": "string"}},
+    "followup_draft": {"type": "string"},
+    "requires_user_decision": {"type": "boolean"},
+    "supplier_ship_date": {"type": ["string", "null"]},
+    "supplier_arrival_date": {"type": ["string", "null"]},
+    "plan_certainty": {
+      "type": "string",
+      "enum": ["unconfirmed", "estimated", "committed", "conditional"]
+    },
+    "plan_evidence_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupplierDispatchPreSendReview",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "reason", "user_message", "evidence_message_ids"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["send_approved", "no_longer_needed", "needs_revision", "uncertain"]
+    },
+    "reason": {"type": "string"},
+    "user_message": {"type": "string"},
+    "evidence_message_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

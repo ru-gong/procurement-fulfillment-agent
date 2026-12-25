@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Shanghai",
+  "runtime_dir": "./runtime",
+  "identity": {
+    "app_id": "cli_example_dedicated_app",
+    "profile": "delivery-followup-bot",
+    "bot_open_id": "ou_example_bot_id",
+    "owner_id": "ou_example_owner_id",
+    "owner_chat_id": "oc_example_owner_p2p_chat",
+    "authorized_submitters": ["ou_example_owner_id"],
+    "forbidden_app_ids": [],
+    "forbidden_profiles": []
+  },
+  "schedule": {
+    "business_hours_start": "09:30",
+    "business_hours_end": "22:00",
+    "daily_digest_time": "21:00",
+    "morning_report_window_start": "09:30",
+    "morning_report_window_end": "12:00",
+    "intake_poll_seconds": 60,
+    "fallback_reconcile_minutes": 30,
+    "post_send_high_freq_minutes": 30,
+    "escalation_level1_hours": 2,
+    "escalation_level2_hours": 24,
+    "silent_stall_grace_minutes": 75,
+    "silent_stall_steady_minutes": 5,
+    "holiday_dates": [],
+    "extra_workdays": []
+  },
+  "adapters": {
+    "llm": {
+      "provider": "mock",
+      "model": "gpt-4o-mini",
+      "api_base": "https://api.openai.com/v1",
+      "api_key_env": "PFA_LLM_API_KEY",
+      "cli_binary": "codex",
+      "timeout_seconds": 120
+    },
+    "ledger": {
+      "provider": "memory",
+      "lark_cli_binary": "lark-cli",
+      "base_token": "BASE_TOKEN_PLACEHOLDER",
+      "tables": {
+        "intake": "TBL_INTAKE_PLACEHOLDER",
+        "main": "TBL_MAIN_PLACEHOLDER",
+        "contacts": "TBL_CONTACTS_PLACEHOLDER",
+        "details": "TBL_DETAILS_PLACEHOLDER"
+      },
+      "field_map": {
+        "intake": {
+          "group_name": "External Group Name",
+          "buyer": "Buyer",
+          "rd_requesters": "R&D Requesters",
+          "scope": "Tracking Scope",
+          "target_arrival": "Target Arrival Date",
+          "links": "Reference Links",
+          "priority": "Priority",
+          "summary": "Handoff Summary",
+          "summary_version": "Summary Version",
+          "missing_items": "Missing Items",
+          "status": "Application Status"
+        },
+        "main": {
+          "supplier": "Supplier",
+          "model": "Part / Model",
+          "quantity": "Batch Quantity",
+          "required_arrival": "Required Arrival Date",
+          "supplier_ship_date": "Supplier Ship Plan",
+          "supplier_arrival_date": "Supplier Arrival Plan",
+          "plan_certainty": "Plan Certainty",
+          "stage": "Current Stage",
+          "status": "Tracking Status",
+          "latest_progress": "Latest Progress",
+          "risk_level": "Risk Level",
+          "risk_reason": "Risk & Impact",
+          "pending_items": "Pending Items",
+          "received_quantity": "Received Quantity"
+        },
+        "details": {
+          "event_id": "External Event ID",
+          "summary": "Message / Action Summary",
+          "source_notes": "Source Attribution",
+          "batch_link": "Delivery Batch",
+          "application_link": "Intake Application",
+          "source_type": "Source Type"
+        }
+      }
+    },
+    "im_gateway": {
+      "provider": "mock",
+      "http_base": "http://127.0.0.1:8765",
+      "ws_url": "ws://127.0.0.1:8765/ws",
+      "api_key_file": "",
+      "shared_read_slot_dir": ""
+    }
+  },
+  "policy": {
+    "require_human_supplier_approval": true,
+    "allow_auto_resend_on_unknown": false,
+    "mention_once_per_local_day": true,
+    "protected_main_fields": [
+      "quantity",
+      "required_arrival",
+      "payment_status",
+      "technical_approval",
+      "quality_release"
+    ]
+  }
+}
